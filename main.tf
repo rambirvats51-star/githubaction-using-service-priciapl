@@ -9,10 +9,5 @@ terraform {
 
 provider "azurerm" {
   features {}
-  SUBSCRIPTION_ID= 98cb38e7-cd61-4db4-8f03-fb63be8a6c95
-}
-
-resource "azurerm_resource_group" "example" {
-  name     = "example-resource-group"
-  location = "West Europe"
+  subscription_id = "98cb38e7-cd61-4db4-8f03-fb63be8a6c95"
 }
