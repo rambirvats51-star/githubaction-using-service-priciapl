@@ -21,8 +21,8 @@ jobs:
         uses: azure/login@v2
         with:
           client-id: ${{ secrets.CLIENT_ID }}
-          tenant-id: ${{ secrets.TENNANT_ID }}
-          subscription-id: ${{ secrets.SUSBSCIPTION_ID }}
+          tenant-id: ${{ secrets.TENANT_ID }}
+          subscription-id: ${{ secrets.SUBSCRIPTION_ID }}
 
       - name: account info
         run: az account show
