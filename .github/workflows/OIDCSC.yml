@@ -1,5 +1,5 @@
 
-name: OIDC
+name: tuesday
 
 on: workflow_dispatch
 
