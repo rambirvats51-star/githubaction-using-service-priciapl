@@ -1,7 +1,16 @@
 
 name: tuesday
 
-on: workflow_dispatch
+on:
+  push:
+    branches:
+      - main
+      - release/*
+
+# Concurrency added
+concurrency:
+  group: terraform-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 permissions:
   id-token: write
@@ -45,13 +54,11 @@ jobs:
           name: terraform-plan
           path: tfplan
 
-
   terraform-apply:
     name: Terraform Apply
     runs-on: ubuntu-latest
 
     needs: terraform-plan
-
     environment: prod
 
     steps:
@@ -62,8 +69,8 @@ jobs:
         uses: azure/login@v2
         with:
           client-id: ${{ secrets.CLIENT_ID }}
-          tenant-id: ${{ secrets.TENNANT_ID }}
-          subscription-id: ${{ secrets.SUSBSCIPTION_ID }}
+          tenant-id: ${{ secrets.TENANT_ID }}
+          subscription-id: ${{ secrets.SUBSCRIPTION_ID }}
 
       - name: Setup Terraform
         uses: hashicorp/setup-terraform@v3
